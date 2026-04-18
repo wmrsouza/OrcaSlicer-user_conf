@@ -1,0 +1,74 @@
+{
+    "from": "User",
+    "gcode_flavor": "marlin2",
+    "inherits": "MyMarlin 0.4 nozzle",
+    "machine_end_gcode": "G1 E-1.0 F300 ; retract the filament a bit before lifting the nozzle\nG92 E0.0\nG1{if max_layer_z < max_print_height} Z{z_offset+min(max_layer_z+30, max_print_height)}{endif} E-34.0 F720 ; move print head up & retract filament\nG28 X Y ;move X/Y to min endstopss\nG4 ; wait\nM104 S0 ; turn off temperature\nM140 S0 ; turn off heatbed\nM107 ; turn off fan\nG1 X0 Y105 F3000 ; park print head\nM84 ; disable motors",
+    "machine_max_acceleration_e": [
+        "100",
+        "5000"
+    ],
+    "machine_max_acceleration_extruding": [
+        "100",
+        "10000"
+    ],
+    "machine_max_acceleration_retracting": [
+        "100",
+        "1000"
+    ],
+    "machine_max_acceleration_x": [
+        "500",
+        "10000"
+    ],
+    "machine_max_acceleration_y": [
+        "500",
+        "10000"
+    ],
+    "machine_max_speed_e": [
+        "30",
+        "60"
+    ],
+    "machine_max_speed_x": [
+        "50",
+        "500"
+    ],
+    "machine_max_speed_y": [
+        "50",
+        "500"
+    ],
+    "machine_max_speed_z": [
+        "15",
+        "10"
+    ],
+    "machine_start_gcode": "M84 S0 ; Keep steppers on\nG90 ; use absolute coordinates\nM83 ; extruder relative mode\nM204 S[machine_max_acceleration_extruding] T[machine_max_acceleration_retracting]\nM140 S[first_layer_bed_temperature] ; set bed temp\nM104 S[first_layer_temperature] ; set extruder temp\nM190 S[first_layer_bed_temperature] ; wait for bed temp\nM109 S[first_layer_temperature] ; wait for extruder temp\nG28 ; go home\nG29 ; autoleveling\nG1 Z0.3 F300 ; move print head up\nM190 S[first_layer_bed_temperature] ; wait for bed temp\nM109 S[first_layer_temperature] ; wait for extruder temp\nG92 E0.0\n; initial load\n; G1 X205.0 E19 F1000\n; G1 Y1.6\n; G1 X5.0 E19 F1000\n; G92 E0.0\n; intro line\n; G1 Y2.0 Z0.2 F1000\n; G1 X65.0 E9.0 F1000\n; G1 X105.0 E12.5 F1000\n; G92 E0.0",
+    "name": "FLSunCubeCoreXY",
+    "nozzle_diameter": [
+        "0.5"
+    ],
+    "nozzle_type": [
+        "brass"
+    ],
+    "printable_area": [
+        "0x0",
+        "180x0",
+        "180x200",
+        "0x200"
+    ],
+    "printable_height": "350",
+    "printer_extruder_id": [
+        "1"
+    ],
+    "printer_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "printer_settings_id": "FLSunCubeCoreXY",
+    "retract_lift_enforce": [
+        "Top Only"
+    ],
+    "retract_when_changing_layer": [
+        "0"
+    ],
+    "retraction_length": [
+        "3"
+    ],
+    "version": "2.3.2.60"
+}

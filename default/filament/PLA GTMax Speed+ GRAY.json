@@ -1,0 +1,48 @@
+{
+    "default_filament_colour": [
+        "#3D3846"
+    ],
+    "fan_max_speed": [
+        "60"
+    ],
+    "fan_min_speed": [
+        "60"
+    ],
+    "filament_cost": [
+        "110"
+    ],
+    "filament_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "filament_flow_ratio": [
+        "1.05"
+    ],
+    "filament_max_volumetric_speed": [
+        "15"
+    ],
+    "filament_settings_id": [
+        "PLA GTMax Speed+ GRAY"
+    ],
+    "filament_vendor": [
+        "GTMax"
+    ],
+    "from": "User",
+    "hot_plate_temp": [
+        "70"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "70"
+    ],
+    "inherits": "Generic PLA High Speed @System",
+    "name": "PLA GTMax Speed+ GRAY",
+    "nozzle_temperature": [
+        "200"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "205"
+    ],
+    "slow_down_layer_time": [
+        "0"
+    ],
+    "version": "2.3.2.60"
+}
